@@ -59,15 +59,6 @@ decorative.
 | **React Firebase Hooks**  | Declarative Firebase state in React           |
 | **Lucide Icons**          | Icon set                                      |
 
-## Screenshots
-
-### Desktop
-
-![Desktop](docs/screenshots/desktop.png)
-
-### Mobile
-
-![Mobile](docs/screenshots/mobile.png)
 
 ## Project Structure
 
@@ -231,4 +222,4 @@ Distributed under the **MIT License**. See `LICENSE` for details.
 **Yevhenii Lymarenko**
 
 - GitHub: [@YevheniiLi](https://github.com/YevheniiLi)
-- LinkedIn: _add your profile link here_
+- LinkedIn: https://www.linkedin.com/in/lymarenko/
