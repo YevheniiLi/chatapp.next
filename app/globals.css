@@ -1,121 +1,56 @@
-@import "tailwindcss";
-
-:root {
-  --background: #0a0a0b;
-  --foreground: #ededf0;
-
-  --sidebar: #0d0d0f;
-  --muted: #1a1a1e;
-  --muted-foreground: #9a9aa4;
-
-  --border: #202024;
-  --input: #17171a;
-  --ring: #6366f1;
-
-  --primary: #6366f1;
-  --primary-foreground: #ffffff;
-
-  --destructive: #f87171;
-
-  --radius: 0.625rem;
-}
-
-.light {
-  --background: #ffffff;
-  --foreground: #18181b;
-
-  --sidebar: #fafafa;
-  --muted: #f4f4f5;
-  --muted-foreground: #71717a;
-
-  --border: #e4e4e7;
-  --input: #f4f4f5;
-
-  --destructive: #dc2626;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-
-  --color-sidebar: var(--sidebar);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-
-  --color-destructive: var(--destructive);
-
-  --radius-lg: var(--radius);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-sm: calc(var(--radius) - 4px);
-
-  --animate-message-in: message-in 0.15s ease-out;
-}
-
-@keyframes message-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-html,
-body {
-  height: 100%;
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* Smooth, subtle transition when switching themes */
-* {
-  transition-property: background-color, border-color, color;
-  transition-duration: 150ms;
-  transition-timing-function: ease-out;
-}
-
-/* Slim, subtle scrollbars for a premium feel */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--border) transparent;
-}
-
-*::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-*::-webkit-scrollbar-thumb {
-  background-color: var(--border);
-  border-radius: 9999px;
-}
-
-*::-webkit-scrollbar-track {
-  background: transparent;
+* { box-sizing: border-box; }
+:root { color-scheme: light; font: 15px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #242720; background: #eeeee8; }
+body { margin: 0; }
+button,input { font: inherit; }
+button { color: inherit; cursor: pointer; background: white; border: 1px solid #d7d9d0; border-radius: 10px; padding: 7px 12px; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid #507ce2; outline-offset: 2px; }
+main { max-width: 780px; margin: auto; height: 100dvh; max-height: 940px; padding: clamp(16px,5vh,52px) 18px; display: flex; flex-direction: column; }
+.mast,.roomHead,.reply,form { display: flex; align-items: center; }
+.mast { justify-content: space-between; margin-bottom: 18px; }
+.brand { font-weight: 780; font-size: 39px; line-height: 1; letter-spacing: -3.5px; }
+.brand b { color: #355cce; }
+.account { border-radius: 22px; font-weight: 600; font-size: 13px; padding: 9px 16px; }
+.room { position: relative; min-height: 0; display: flex; flex-direction: column; flex: 1; background: #f8f9f5; border: 1px solid #d1d4cb; border-radius: 22px; overflow: hidden; box-shadow: 0 8px 35px #333b2910; }
+.roomHead { padding: 18px 24px; gap: 13px; border-bottom: 1px solid #dcdfd5; background: #fff; }
+.channel { background: #ebeffb; color: #385abb; border-radius: 14px; width: 44px; height: 44px; display: grid; place-items: center; }
+h1,p { margin: 0; }
+h1 { font-size: 19px; letter-spacing: -.7px; }
+.roomHead p, time, .date { color: #656c60; font-size: 12px; }
+.stream { flex: 1; overflow-y: auto; min-height: 0; padding: 8px 24px 24px; }
+.date { display: flex; align-items: center; gap: 14px; margin: 18px 0; font-weight: 550; }
+.date::before,.date::after { content: ""; flex: 1; height: 1px; background: #dee1d6; }
+.post { position: relative; padding-left: 44px; margin-top: 4px; }
+.post.first { margin-top: 19px; }
+.avatar { position: absolute; left: 0; top: 0; width: 33px; height: 33px; border-radius: 12px; display: grid; place-items: center; font-size: 11px; font-weight: 720; background: #e9d6c3; color: #654938; }
+.avatar.leo { background: #d5e3c9; color: #435d37; }
+.entry { max-width: min(88%, 438px); width: fit-content; }
+.by { font-size: 13px; font-weight: 680; margin-bottom: 5px; }
+time { font-weight: 400; margin-left: 5px; font-size: 11px; }
+.bubble { text-align: left; line-height: 1.5; border-radius: 3px 15px 15px; padding: 10px 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bubble:hover { border-color: #8298c7; }
+.mine { display: flex; justify-content: flex-end; }
+.mine .by { text-align: right; }
+.mine .bubble { background: #e1eaff; border-color: #ccd8f7; border-radius: 15px 3px 15px 15px; }
+.quote { display: block; border-left: 3px solid #708aca; padding-left: 9px; margin-bottom: 7px; font-size: 12px; max-height: 60px; overflow: hidden; }
+.quote strong { display: block; }
+footer { background: white; padding: 14px 18px; border-top: 1px solid #dcdfd5; }
+form { border: 1px solid #d9dcd2; background: #f8f9f6; border-radius: 15px; padding: 6px; }
+input { min-width: 0; flex: 1; border: 0; background: transparent; padding: 6px 10px; }
+.send,.down { display: grid; place-items: center; background: #355aca; color: white; border: 0; }
+.send { width: 36px; height: 36px; padding: 0; }
+.send:disabled { background: #788bb5; }
+.down { position: absolute; right: 20px; bottom: 88px; border-radius: 30px; }
+.reply { gap: 8px; font-size: 12px; margin-bottom: 8px; }
+.reply span { flex: 1; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+.notice,footer [role=alert] { font-size: 13px; padding: 8px; color: #823323; }
+@media (max-width: 600px) {
+  main { padding: 0; max-height: none; }
+  .mast { margin: 0; padding: 12px 16px; }
+  .brand { font-size: 33px; }
+  .room { border-radius: 0; border-width: 1px 0 0; }
+  .roomHead,.stream { padding-left: 16px; padding-right: 16px; }
+  .entry { max-width: 96%; }
+  footer { padding: 10px 12px max(10px,env(safe-area-inset-bottom)); }
+  input { font-size: 16px; }
 }
