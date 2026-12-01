@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUp, ArrowDown, Hash, Reply, X } from "lucide-react";
+import { ArrowDown, Reply, Send, X } from "lucide-react";
 import type { User } from "firebase/auth";
 import type { QueryDocumentSnapshot } from "firebase/firestore";
 import { readLocal, saveLocal, samples, type Post, type Quote } from "@/lib/punto";
@@ -111,8 +111,10 @@ function Room({ user, live }: { user: User | null; live?: Live }) {
     } catch { setError("Message couldn’t be sent. Your draft is ready to retry."); }
     finally { setBusy(false); input.current?.focus(); }
   }
-  return <section className="room" aria-label="Team chat"><header className="roomHead"><div className="channel"><Hash size={25}/></div>
-    <div><h1>{live ? "General" : "Design studio"}</h1><p>{live ? "Shared team room" : "Demo room · Only you see your messages"}</p></div></header>
+  return <section className="room" aria-label="Team chat"><header className="roomHead">
+      <h1>{live ? "General" : "Design studio"}</h1>
+      <p>{live ? "Shared team room" : "Demo room · Only you see your messages"}</p>
+    </header>
     <div className="stream" ref={scroll} onScroll={e => { const el=e.currentTarget; follow.current=el.scrollHeight-el.scrollTop-el.clientHeight<80; setShowDown(!follow.current); }}>
       {more && <button disabled={paging} onClick={history}>Load earlier messages</button>}
       {!posts.length && <p>{ready ? "Start the conversation." : "Connecting to the room…"}</p>}
@@ -122,7 +124,7 @@ function Room({ user, live }: { user: User | null; live?: Live }) {
         const group = day || posts[i-1].uid !== post.uid;
         return <div key={post.id}>{day && <div className="date">{date(post.time)}</div>}
           <article className={'post '+(mine ? 'mine ' : '')+(group ? 'first' : '')}>
-          {group && !mine && <span className={'avatar '+(post.uid === "Leo Park" ? "leo" : "")}>{initials(post.name)}</span>}
+          {group && <span className="avatar" aria-hidden="true">{mine ? "Y" : initials(post.name)}</span>}
           <div className="entry">{group && <div className="by">{mine ? "You" : post.name} <time>{clock(post.time)}</time></div>}
           <button className="bubble" title="Reply to message" aria-label={'Reply to '+post.name+': '+post.text} onClick={() => { setReply({ name: post.name, text: post.text }); input.current?.focus(); }}>
           {post.reply && <span className="quote"><strong>{post.reply.name}</strong>{post.reply.text}</span>}{post.text}</button></div></article></div>;
@@ -130,6 +132,21 @@ function Room({ user, live }: { user: User | null; live?: Live }) {
     </div>
     {showDown && <button className="down" aria-label="Latest messages" onClick={() => scroll.current?.scrollTo({ top:scroll.current.scrollHeight })}><ArrowDown size={16}/></button>}
     <footer>{error && <p role="alert">{error}</p>}{reply && <div className="reply"><Reply size={16}/><span><b>{reply.name}</b> · {reply.text}</span><button aria-label="Cancel reply" onClick={()=>setReply(undefined)}><X size={15}/></button></div>}
-    <form onSubmit={submit}><input ref={input} aria-label="Message" placeholder="Write a message…" maxLength={4000} value={draft} disabled={busy || !ready} onChange={e=>{setDraft(e.target.value);saveLocal(draftKey,e.target.value);}}/>
-    <button className="send" aria-label="Send message" disabled={!ready || busy || !draft.trim()}><ArrowUp size={20}/></button></form></footer></section>;
+    <form onSubmit={submit}>
+      <input
+        ref={input}
+        aria-label="Message"
+        placeholder="Write a message…"
+        maxLength={4000}
+        value={draft}
+        readOnly={busy}
+        onChange={event => {
+          setDraft(event.target.value);
+          saveLocal(draftKey, event.target.value);
+        }}
+      />
+      <button type="submit" className="send" aria-label="Send message" disabled={busy || !draft.trim()}>
+        <Send size={17} />
+      </button>
+    </form></footer></section>;
 }
