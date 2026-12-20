@@ -223,3 +223,10 @@ Distributed under the **MIT License**. See `LICENSE` for details.
 
 - GitHub: [@YevheniiLi](https://github.com/YevheniiLi)
 - LinkedIn: https://www.linkedin.com/in/lymarenko/
+
+### Google sign-in on Netlify
+
+- Enable **Google** under **Firebase Console → Authentication → Sign-in method**.
+- Under **Authentication → Settings → Authorized domains**, add the exact host of your deployed app (for the public demo: `chatappnext.netlify.app`). Add any preview host separately before testing OAuth there.
+- Set the existing `NEXT_PUBLIC_FIREBASE_*` environment variables in Netlify to the **same Firebase Web App** and redeploy after changing them. For the standard Firebase popup setup, use the `authDomain` from that Web App's configuration. Do not put an OAuth client secret in frontend variables.
+- Smoke test in a regular browser: **Continue with Google → choose a test account → return to the General room → reload and confirm Sign out is still visible**. Send a test message and verify it arrives in another signed-in test browser, then sign out and confirm the demo room returns. The guest demo does not send messages to the shared room.

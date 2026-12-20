@@ -14,29 +14,45 @@ const clock = (time: number) => new Date(time).toLocaleTimeString("en-GB", { hou
 export function ChatApp() {
   const [live, setLive] = useState<Live>();
   const [user, setUser] = useState<User | null>(null);
+  const [ready, setReady] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   useEffect(() => {
-    if (readLocal("punto.returning", false)) import("@/lib/live-chat").then(setLive).catch(() => setError("Couldn’t reconnect. Try signing in again."));
+    let disposed = false;
+    let unsubscribe: (() => void) | undefined;
+    // Load the SDK and restore any session before the click. Awaiting a dynamic
+    // import inside the click can lose the browser's permission to open a popup.
+    void import("@/lib/live-chat").then(api => {
+      if (disposed) return;
+      setLive(api);
+      unsubscribe = api.auth.onAuthStateChanged(next => {
+        if (disposed) return;
+        setUser(next);
+        setReady(true);
+      });
+    }).catch(() => {
+      if (!disposed) setError("Google sign-in could not initialize. Reload to try again, or use the demo room below.");
+    });
+    return () => { disposed = true; unsubscribe?.(); };
   }, []);
-  useEffect(() => live?.auth.onAuthStateChanged(next => {
-    setUser(next);
-    saveLocal("punto.returning", Boolean(next));
-  }), [live]);
   async function account() {
+    if (!live || !ready || busy) return;
     setBusy(true);
     setError("");
     try {
-      const api = live ?? await import("@/lib/live-chat");
-      if (user) await api.logout();
-      else await api.login();
-      setLive(api);
-    } catch {
-      setError("Sign-in session could not be updated. Check your connection and allow the Google popup, then retry.");
+      if (user) {
+        await live.logout();
+        setUser(null);
+      } else {
+        const credential = await live.login();
+        setUser(credential.user);
+      }
+    } catch (cause) {
+      setError(user ? "Couldn’t sign out. Try again." : live.describeSignInError(cause));
     } finally { setBusy(false); }
   }
   return <main><header className="mast"><span className="brand">punto<b>.</b></span>
-    <button className="account" disabled={busy} onClick={account}>{user ? "Sign out" : busy ? "Connecting…" : "Continue with Google"}</button></header>
+    <button className="account" disabled={!ready || busy} onClick={account}>{!ready ? "Preparing Google sign-in…" : busy ? (user ? "Signing out…" : "Connecting…") : user ? "Sign out" : "Continue with Google"}</button></header>
     {error && <div role="alert" className="notice">{error}</div>}
     <Room key={user?.uid ?? "demo"} user={user} live={user ? live : undefined} />
   </main>;
